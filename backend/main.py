@@ -1,0 +1,93 @@
+# backend/main.py
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+import uvicorn
+from contextlib import asynccontextmanager
+import logging
+
+# Import routers and utils with support for direct script execution
+try:
+    from api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes
+    from utils.config import settings
+    from utils.logger import setup_logging
+    from utils.rate_limit import SimpleRateLimiter
+except ImportError:  # Allow running as: python backend/main.py
+    import os, sys
+    sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+    from backend.api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes
+    from backend.utils.config import settings
+    from backend.utils.logger import setup_logging
+    from backend.utils.rate_limit import SimpleRateLimiter
+
+# Setup logging
+setup_logging()
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    logger.info("Starting Cloud Monitor Backend...")
+    yield
+    # Shutdown
+    logger.info("Shutting down Cloud Monitor Backend...")
+
+app = FastAPI(
+    title="Cloud Monitor Backend", 
+    version="1.0",
+    description="Advanced Cloud Resource Monitoring with AI/ML Capabilities",
+    lifespan=lifespan
+)
+
+# Middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Configure appropriately for production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["*"]  # Configure appropriately for production
+)
+
+# Basic rate limiting
+app.add_middleware(SimpleRateLimiter, window_seconds=10, max_requests=100)
+
+# Register routers
+app.include_router(ec2_routes.router, prefix="/api/v1/ec2", tags=["EC2 Management"])
+app.include_router(cost_routes.router, prefix="/api/v1/costs", tags=["Cost Management"])
+app.include_router(monitoring_routes.router, prefix="/api/v1/monitoring", tags=["Resource Monitoring"])
+app.include_router(alert_routes.router, prefix="/api/v1/alerts", tags=["Alerting System"])
+app.include_router(ml_routes.router, prefix="/api/v1/ml", tags=["AI/ML Features"])
+app.include_router(chaos_routes.router, prefix="/api/v1/chaos", tags=["Chaos Engineering"])
+
+@app.get("/")
+def root():
+    return {
+        "message": "Cloud Monitor API is running 🚀",
+        "version": "1.0",
+        "features": [
+            "Real-time Resource Monitoring",
+            "Cost Tracking & Optimization",
+            "AI/ML Anomaly Detection",
+            "Smart Alerting System",
+            "Chaos Monkey Testing"
+        ]
+    }
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy", "service": "cloud-monitor"}
+
+if __name__ == "__main__":
+    # Run with full module path so package imports work either way
+    uvicorn.run(
+        "backend.main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=False,  # Disable reload to reduce excessive logging
+        log_level="warning"  # Reduce log verbosity
+    )
