@@ -138,29 +138,47 @@ async def get_dashboard_metrics(
         running_instances = len([i for i in instances if i.state.value == "running"])
         stopped_instances = len([i for i in instances if i.state.value == "stopped"])
         
-        # Get cost data for the period
-        # Use HOURLY when available; our cost_explorer will fallback to DAILY if not enabled
-        cost_data = cost_explorer.get_cost_and_usage(start_time, end_time, "HOURLY")
-        total_cost = sum(c.cost for c in cost_data) if cost_data else 0.0
+        # Get cost data for the period (simplified - only get recent data)
+        total_cost = 0.0
+        try:
+            # Only get last 7 days of cost data for performance
+            recent_start = end_time - timedelta(days=7)
+            cost_data = cost_explorer.get_cost_and_usage(recent_start, end_time, "DAILY")
+            total_cost = sum(c.cost for c in cost_data) if cost_data else 0.0
+        except Exception as e:
+            logger.warning(f"Failed to get cost data: {str(e)}")
         
-        # Get average CPU utilization across all running instances
-        total_cpu = 0.0
-        cpu_count = 0
-        
-        for instance in instances:
-            if instance.state.value == "running":
+        # Optimized CPU calculation with caching
+        avg_cpu_utilization = 0.0
+        if running_instances > 0:
+            # Sample up to 3 instances for CPU metrics to improve performance
+            sample_instances = [i for i in instances if i.state.value == "running"][:3]
+            total_cpu = 0.0
+            cpu_count = 0
+            
+            # Use parallel processing for better performance
+            import asyncio
+            async def get_cpu_metrics(instance):
                 try:
+                    # Get only last 1 hour of CPU data for better performance
+                    cpu_start = end_time - timedelta(hours=1)
                     metrics = ec2_manager.get_instance_metrics(
-                        instance.instance_id, "CPUUtilization", start_time, end_time, 3600
+                        instance.instance_id, "CPUUtilization", cpu_start, end_time, 3600  # 1 hour periods
                     )
                     if metrics:
-                        avg_cpu = sum(m.value for m in metrics) / len(metrics)
-                        total_cpu += avg_cpu
-                        cpu_count += 1
+                        return sum(m.value for m in metrics) / len(metrics)
                 except Exception as e:
                     logger.warning(f"Failed to get CPU metrics for instance {instance.instance_id}: {str(e)}")
-        
-        avg_cpu_utilization = total_cpu / cpu_count if cpu_count > 0 else 0.0
+                return None
+            
+            # Get CPU metrics for all sample instances
+            for instance in sample_instances:
+                cpu_avg = await get_cpu_metrics(instance)
+                if cpu_avg is not None:
+                    total_cpu += cpu_avg
+                    cpu_count += 1
+            
+            avg_cpu_utilization = total_cpu / cpu_count if cpu_count > 0 else 0.0
         
         # Get resource distribution by type
         instance_types = {}

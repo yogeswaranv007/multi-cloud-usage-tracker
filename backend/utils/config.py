@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     # AWS Configuration
     aws_access_key_id: str = ""
     aws_secret_access_key: str = ""
-    aws_region: str = "us-east-1"
+    aws_region: str = "ap-south-1"  # Default to your region
     aws_cost_center: Optional[str] = None
     aws_billing_account: Optional[str] = None
     

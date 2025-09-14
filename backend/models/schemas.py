@@ -23,6 +23,17 @@ class AlertStatus(str, Enum):
     ACKNOWLEDGED = "acknowledged"
     RESOLVED = "resolved"
 
+class AlertType(str, Enum):
+    CPU_HIGH = "cpu_high"
+    MEMORY_HIGH = "memory_high"
+    DISK_HIGH = "disk_high"
+    NETWORK_HIGH = "network_high"
+    COST_HIGH = "cost_high"
+    ANOMALY_DETECTED = "anomaly_detected"
+    INSTANCE_DOWN = "instance_down"
+    SECURITY_ALERT = "security_alert"
+    PERFORMANCE_DEGRADATION = "performance_degradation"
+
 class InstanceState(str, Enum):
     PENDING = "pending"
     RUNNING = "running"

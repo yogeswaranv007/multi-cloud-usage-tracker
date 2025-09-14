@@ -21,8 +21,9 @@ class ChaosManager:
         self.cloudwatch_client = get_aws_client('cloudwatch')
         self.ssm_client = get_aws_client('ssm')
         
-        # Test history
+        # Test history and storage
         self.test_history: List[ChaosTestResult] = []
+        self.tests_storage: List[ChaosTest] = []  # In-memory storage for tests
         
         # Test types and their configurations
         self.test_types = {
@@ -73,8 +74,13 @@ class ChaosManager:
                 resource_id=resource_id,
                 test_type=test_type,
                 probability=probability,
-                enabled=True
+                enabled=True,
+                is_active=True,
+                created_at=datetime.utcnow()
             )
+            
+            # Store the test
+            self.tests_storage.append(test)
             
             logger.info(f"Created chaos test: {test.test_id} for {resource_id}")
             return test
@@ -333,14 +339,72 @@ class ChaosManager:
     def list_tests(self) -> List[ChaosTest]:
         """List all chaos tests"""
         try:
-            # For now, return an empty list since we don't have persistent storage
-            # In a real implementation, this would query a database or storage system
-            logger.info("Listing chaos tests")
-            return []
+            logger.info(f"Listing {len(self.tests_storage)} chaos tests")
+            return self.tests_storage.copy()  # Return a copy to avoid external modification
             
         except Exception as e:
             logger.error(f"Failed to list chaos tests: {str(e)}")
             return []
+    
+    def get_test(self, test_id: str) -> Optional[ChaosTest]:
+        """Get a specific chaos test by ID"""
+        try:
+            for test in self.tests_storage:
+                if test.test_id == test_id:
+                    return test
+            return None
+        except Exception as e:
+            logger.error(f"Failed to get chaos test {test_id}: {str(e)}")
+            return None
+    
+    def update_test(self, test_id: str, updated_test: ChaosTest) -> Optional[ChaosTest]:
+        """Update an existing chaos test"""
+        try:
+            for i, test in enumerate(self.tests_storage):
+                if test.test_id == test_id:
+                    updated_test.test_id = test_id  # Preserve original ID
+                    updated_test.updated_at = datetime.utcnow()
+                    self.tests_storage[i] = updated_test
+                    logger.info(f"Updated chaos test: {test_id}")
+                    return updated_test
+            return None
+        except Exception as e:
+            logger.error(f"Failed to update chaos test {test_id}: {str(e)}")
+            return None
+    
+    def delete_test(self, test_id: str) -> bool:
+        """Delete a chaos test"""
+        try:
+            for i, test in enumerate(self.tests_storage):
+                if test.test_id == test_id:
+                    del self.tests_storage[i]
+                    logger.info(f"Deleted chaos test: {test_id}")
+                    return True
+            return False
+        except Exception as e:
+            logger.error(f"Failed to delete chaos test {test_id}: {str(e)}")
+            return False
+    
+    def get_test_results(self) -> List[ChaosTestResult]:
+        """Get all test execution results"""
+        return self.test_history.copy()
+    
+    def stop_test_execution(self, execution_id: str) -> bool:
+        """Stop an ongoing test execution (placeholder)"""
+        # In a real implementation, this would stop running tests
+        logger.info(f"Stopping test execution: {execution_id}")
+        return True
+    
+    def reset_environment(self) -> bool:
+        """Reset the chaos testing environment"""
+        try:
+            self.tests_storage.clear()
+            self.test_history.clear()
+            logger.info("Chaos test environment reset")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to reset chaos environment: {str(e)}")
+            return False
     
     def get_test_summary(self) -> Dict[str, Any]:
         """Get summary of all chaos tests"""
@@ -429,6 +493,10 @@ class ChaosManager:
             ]
         
         return recommendations
+    
+    def get_test_types(self) -> Dict[str, Any]:
+        """Get available test types and their configurations"""
+        return self.test_types
 
 # Global chaos manager instance
 chaos_manager = ChaosManager()

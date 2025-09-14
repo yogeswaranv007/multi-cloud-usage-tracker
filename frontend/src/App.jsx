@@ -5,6 +5,7 @@ import ApiService from './services/ApiService'
 
 import Dashboard from './components/Dashboard/Dashboard'
 import Monitoring from './components/Monitoring/Monitoring'
+import DetailedMonitoring from './components/Monitoring/DetailedMonitoring'
 import Alerts from './components/Alerts/Alerts'
 import Billing from './components/Billing/Billing'
 import AIInsights from './components/AI/AIInsights'
@@ -16,6 +17,7 @@ function Sidebar({ open, toggle }) {
   const nav = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
     { name: 'Monitoring', href: '/monitoring', icon: Activity },
+    { name: 'Detailed Monitoring', href: '/detailed-monitoring', icon: Activity },
     { name: 'Alerts', href: '/alerts', icon: Bell },
     { name: 'Billing', href: '/billing', icon: DollarSign },
     { name: 'AI Insights', href: '/ai-insights', icon: Brain },
@@ -72,6 +74,9 @@ export default function App() {
   const [notifications, setNotifications] = useState([])
 
   useEffect(() => {
+    // Preload critical data for better performance
+    ApiService.preloadCriticalData()
+    
     const fetchNotifications = async () => {
       try {
         const alerts = await ApiService.getAlerts()
@@ -97,6 +102,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/monitoring" element={<Monitoring />} />
+          <Route path="/detailed-monitoring" element={<DetailedMonitoring />} />
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/billing" element={<Billing />} />
           <Route path="/ai-insights" element={<AIInsights />} />

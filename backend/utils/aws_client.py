@@ -25,6 +25,7 @@ def _boto_session() -> boto3.session.Session:
     secret_key: Optional[str] = settings.aws_secret_access_key or None
 
     if access_key and secret_key:
+        _logger.info(f"Using AWS credentials: {access_key[:8]}... for region {settings.aws_region}")
         kwargs.update(
             {
                 "aws_access_key_id": access_key,

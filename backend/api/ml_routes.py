@@ -105,13 +105,13 @@ async def detect_resource_anomalies(
         except Exception as e:
             logger.warning(f"Failed to detect network anomalies for {resource_id}: {str(e)}")
         
-        # Try to detect memory anomalies
-        try:
-            memory_anomaly = anomaly_detector.detect_memory_anomalies(resource_id, hours)
-            if memory_anomaly:
-                anomalies.append(memory_anomaly)
-        except Exception as e:
-            logger.warning(f"Failed to detect memory anomalies for {resource_id}: {str(e)}")
+        # Memory anomaly detection not implemented yet
+        # try:
+        #     memory_anomaly = anomaly_detector.detect_memory_anomalies(resource_id, hours)
+        #     if memory_anomaly:
+        #         anomalies.append(memory_anomaly)
+        # except Exception as e:
+        #     logger.warning(f"Failed to detect memory anomalies for {resource_id}: {str(e)}")
         
         logger.info(f"Detected {len(anomalies)} anomalies for resource {resource_id}")
         return anomalies
@@ -156,48 +156,51 @@ async def get_cost_optimization_suggestions(
                             )
                             
                             if cpu_metrics:
-                                avg_cpu = sum(m.value for m in cpu_metrics) / len(cpu_metrics)
-                                max_cpu = max(m.value for m in cpu_metrics)
+                                # Filter out None values and ensure we have valid data
+                                valid_metrics = [m for m in cpu_metrics if m.value is not None]
+                                if valid_metrics:
+                                    avg_cpu = sum(m.value for m in valid_metrics) / len(valid_metrics)
+                                    max_cpu = max(m.value for m in valid_metrics)
+                                    
+                                    # Suggest downsizing if CPU utilization is consistently low
+                                    if avg_cpu < 20 and max_cpu < 40:
+                                        # Estimate cost savings (simplified calculation)
+                                        instance_cost = _estimate_instance_cost(instance.instance_type)
+                                        suggested_type = _get_smaller_instance_type(instance.instance_type)
+                                        if suggested_type:
+                                            suggested_cost = _estimate_instance_cost(suggested_type)
+                                            monthly_savings = (instance_cost - suggested_cost) * 730  # hours per month
+                                            
+                                            if monthly_savings >= min_savings:
+                                                suggestions.append(CostOptimizationSuggestion(
+                                                    suggestion_id=f"downsize_{instance.instance_id}",
+                                                    resource_id=instance.instance_id,
+                                                    resource_type=ResourceType.EC2,
+                                                    suggestion_type="DOWNGRADE_INSTANCE",
+                                                    description=f"Instance {instance.instance_id} shows low CPU utilization (avg: {avg_cpu:.1f}%, max: {max_cpu:.1f}%). Consider downsizing from {instance.instance_type} to {suggested_type}.",
+                                                    estimated_monthly_savings=monthly_savings,
+                                                    risk_level="low",
+                                                    implementation_effort="medium",
+                                                    priority="medium"
+                                                ))
                                 
-                                # Suggest downsizing if CPU utilization is consistently low
-                                if avg_cpu < 20 and max_cpu < 40:
-                                    # Estimate cost savings (simplified calculation)
-                                    instance_cost = _estimate_instance_cost(instance.instance_type)
-                                    suggested_type = _get_smaller_instance_type(instance.instance_type)
-                                    if suggested_type:
-                                        suggested_cost = _estimate_instance_cost(suggested_type)
-                                        monthly_savings = (instance_cost - suggested_cost) * 730  # hours per month
+                                    # Suggest stopping if CPU utilization is very low
+                                    elif avg_cpu < 10 and max_cpu < 20:
+                                        instance_cost = _estimate_instance_cost(instance.instance_type)
+                                        monthly_savings = instance_cost * 730
                                         
                                         if monthly_savings >= min_savings:
                                             suggestions.append(CostOptimizationSuggestion(
-                                                suggestion_id=f"downsize_{instance.instance_id}",
+                                                suggestion_id=f"stop_{instance.instance_id}",
                                                 resource_id=instance.instance_id,
                                                 resource_type=ResourceType.EC2,
-                                                suggestion_type="DOWNGRADE_INSTANCE",
-                                                description=f"Instance {instance.instance_id} shows low CPU utilization (avg: {avg_cpu:.1f}%, max: {max_cpu:.1f}%). Consider downsizing from {instance.instance_type} to {suggested_type}.",
-                                                estimated_monthly_savings=monthly_savings,
+                                                suggestion_type="STOP_INSTANCE",
+                                                description=f"Instance {instance.instance_id} shows very low CPU utilization (avg: {avg_cpu:.1f}%, max: {max_cpu:.1f}%). Consider stopping the instance during non-business hours.",
+                                                estimated_monthly_savings=monthly_savings * 0.5,  # Assume 50% time stopped
                                                 risk_level="low",
-                                                implementation_effort="medium",
-                                                priority="medium"
+                                                implementation_effort="low",
+                                                priority="high"
                                             ))
-                                
-                                # Suggest stopping if CPU utilization is very low
-                                elif avg_cpu < 10 and max_cpu < 20:
-                                    instance_cost = _estimate_instance_cost(instance.instance_type)
-                                    monthly_savings = instance_cost * 730
-                                    
-                                    if monthly_savings >= min_savings:
-                                        suggestions.append(CostOptimizationSuggestion(
-                                            suggestion_id=f"stop_{instance.instance_id}",
-                                            resource_id=instance.instance_id,
-                                            resource_type=ResourceType.EC2,
-                                            suggestion_type="STOP_INSTANCE",
-                                            description=f"Instance {instance.instance_id} shows very low CPU utilization (avg: {avg_cpu:.1f}%, max: {max_cpu:.1f}%). Consider stopping the instance during non-business hours.",
-                                            estimated_monthly_savings=monthly_savings * 0.5,  # Assume 50% time stopped
-                                            risk_level="low",
-                                            implementation_effort="low",
-                                            priority="high"
-                                        ))
                         
                         except Exception as e:
                             logger.warning(f"Failed to analyze instance {instance.instance_id}: {str(e)}")
@@ -409,20 +412,20 @@ async def predict_future_costs(
             
             # Extend prediction for multiple months
             extended_prediction = {
-                "prediction_date": prediction.prediction_date.isoformat(),
+                "prediction_date": datetime.utcnow().isoformat(),
                 "predicted_costs": [],
-                "confidence_score": prediction.confidence_score,
+                "confidence_score": 0.8,  # Default confidence
                 "factors": prediction.factors
             }
             
-            base_cost = prediction.predicted_cost
+            base_cost = prediction.predicted_next_month
             for month in range(1, months + 1):
                 # Simple linear projection (in production, use more sophisticated models)
                 month_cost = base_cost * (1 + (month - 1) * 0.05)  # 5% monthly growth
                 extended_prediction["predicted_costs"].append({
                     "month": month,
                     "predicted_cost": month_cost,
-                    "date": (prediction.prediction_date + timedelta(days=30*month)).isoformat()
+                    "date": (datetime.utcnow() + timedelta(days=30*month)).isoformat()
                 })
             
             return extended_prediction
