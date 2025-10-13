@@ -10,25 +10,11 @@ import logging
 from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass, asdict
-
-try:
-    import boto3
-    HAS_BOTO3 = True
-except ImportError:
-    HAS_BOTO3 = False
-    boto3 = None
-
+import boto3
 from ..utils.logger import get_logger
 from ..utils.config import get_config
-
-try:
-    from .anomaly_detection import AnomalyDetector
-    from .insights_engine import InsightsEngine
-    HAS_ML_MODULES = True
-except ImportError:
-    HAS_ML_MODULES = False
-    AnomalyDetector = None
-    InsightsEngine = None
+from .anomaly_detection import AnomalyDetector
+from .insights_engine import InsightsEngine
 
 logger = get_logger(__name__)
 
@@ -65,42 +51,10 @@ class IntelligentOptimizer:
     
     def __init__(self):
         self.config = get_config()
-        
-        # Initialize ML modules if available
-        if HAS_ML_MODULES:
-            try:
-                self.anomaly_detector = AnomalyDetector()
-                self.insights_engine = InsightsEngine()
-            except Exception as e:
-                logger.warning(f"Could not initialize ML modules: {e}")
-                self.anomaly_detector = None
-                self.insights_engine = None
-        else:
-            self.anomaly_detector = None
-            self.insights_engine = None
-        
-        # Initialize AWS clients if boto3 is available
-        if HAS_BOTO3 and self.config.aws_access_key_id:
-            try:
-                self.ec2_client = boto3.client(
-                    'ec2', 
-                    region_name=self.config.aws_region,
-                    aws_access_key_id=self.config.aws_access_key_id,
-                    aws_secret_access_key=self.config.aws_secret_access_key
-                )
-                self.cloudwatch = boto3.client(
-                    'cloudwatch', 
-                    region_name=self.config.aws_region,
-                    aws_access_key_id=self.config.aws_access_key_id,
-                    aws_secret_access_key=self.config.aws_secret_access_key
-                )
-            except Exception as e:
-                logger.warning(f"Could not initialize AWS clients: {e}")
-                self.ec2_client = None
-                self.cloudwatch = None
-        else:
-            self.ec2_client = None
-            self.cloudwatch = None
+        self.anomaly_detector = AnomalyDetector()
+        self.insights_engine = InsightsEngine()
+        self.ec2_client = boto3.client('ec2', region_name=self.config.aws_region)
+        self.cloudwatch = boto3.client('cloudwatch', region_name=self.config.aws_region)
         
         # Optimization history
         self.applied_optimizations: List[OptimizationAction] = []
@@ -182,10 +136,6 @@ class IntelligentOptimizer:
     
     async def get_instance_metrics(self) -> List[Dict[str, Any]]:
         """Get comprehensive metrics for all instances"""
-        if not self.ec2_client:
-            # Return mock data when AWS is not available
-            return self._get_mock_instance_metrics()
-        
         try:
             # Get EC2 instances
             response = self.ec2_client.describe_instances()
@@ -211,44 +161,10 @@ class IntelligentOptimizer:
             
         except Exception as e:
             logger.error(f"Error getting instance metrics: {e}")
-            return self._get_mock_instance_metrics()
-    
-    def _get_mock_instance_metrics(self) -> List[Dict[str, Any]]:
-        """Return mock instance metrics for demo purposes"""
-        import random
-        
-        mock_instances = []
-        for i in range(3):
-            instance_data = {
-                'instance_id': f'i-mock{i:02d}example',
-                'instance_type': random.choice(['t3.micro', 't3.small', 't3.medium']),
-                'state': 'running',
-                'launch_time': datetime.utcnow() - timedelta(hours=random.randint(1, 48)),
-                'tags': {
-                    'Name': f'demo-instance-{i+1}',
-                    'Environment': random.choice(['dev', 'test', 'prod'])
-                },
-                'metrics': {
-                    'avg_cpu': random.uniform(10, 90),
-                    'max_cpu': random.uniform(50, 100),
-                    'network_in': random.uniform(1000, 50000)
-                }
-            }
-            mock_instances.append(instance_data)
-        
-        return mock_instances
+            return []
     
     async def get_cloudwatch_metrics(self, instance_id: str) -> Dict[str, float]:
         """Get CloudWatch metrics for an instance"""
-        if not self.cloudwatch:
-            # Return mock metrics when CloudWatch is not available
-            import random
-            return {
-                'avg_cpu': random.uniform(10, 90),
-                'max_cpu': random.uniform(50, 100),
-                'network_in': random.uniform(1000, 50000)
-            }
-        
         try:
             end_time = datetime.utcnow()
             start_time = end_time - timedelta(hours=4)
@@ -294,13 +210,7 @@ class IntelligentOptimizer:
             
         except Exception as e:
             logger.error(f"Error getting CloudWatch metrics for {instance_id}: {e}")
-            # Return mock data on error
-            import random
-            return {
-                'avg_cpu': random.uniform(10, 90),
-                'max_cpu': random.uniform(50, 100),
-                'network_in': random.uniform(1000, 50000)
-            }
+            return {}
     
     async def detect_optimization_opportunities(self, instances: List[Dict[str, Any]]) -> List[OptimizationAction]:
         """Detect optimization opportunities using AI and rules"""
