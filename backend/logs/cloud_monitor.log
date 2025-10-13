@@ -38,3 +38,484 @@
 2025-09-14 16:12:26 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
 2025-09-14 16:16:32 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
 2025-09-14 16:16:35 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 16:02:56 - asyncio - ERROR - Exception in callback BaseProactorEventLoop._start_serving.<locals>.loop(<_OverlappedF...0.1', 50161))>) at C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py:817
+handle: <Handle BaseProactorEventLoop._start_serving.<locals>.loop(<_OverlappedF...0.1', 50161))>) at C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py:817>
+Traceback (most recent call last):
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 831, in loop
+    self._make_socket_transport(
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 638, in _make_socket_transport
+    return _ProactorSocketTransport(self, sock, protocol, waiter,
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 604, in __init__
+    super().__init__(loop, sock, protocol, waiter, extra, server)
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 185, in __init__
+    super().__init__(loop, sock, protocol, waiter, extra, server)
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 330, in __init__
+    super().__init__(*args, **kw)
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 65, in __init__
+    self._server._attach()
+  File "C:\Users\sabes\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 292, in _attach
+    assert self._sockets is not None
+AssertionError
+2025-10-08 18:16:02 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-08 18:16:03 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-08 18:16:03 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-08 18:16:13 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-08 18:16:13 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-08 18:16:13 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-08 18:16:31 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 18:16:33 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 18:46:59 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 18:47:03 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 18:57:49 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 18:57:51 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 19:07:19 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.682, value=70.4%
+2025-10-08 19:07:19 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.836
+2025-10-08 19:10:58 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 19:11:46 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 19:11:54 - cloud_monitor.ml_routes - ERROR - Failed to generate optimization suggestions: '>=' not supported between instances of 'NoneType' and 'float'
+2025-10-08 19:12:47 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.686
+2025-10-08 19:12:51 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.686
+2025-10-08 19:12:55 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.686
+2025-10-08 19:17:41 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.692
+2025-10-08 19:17:44 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.692
+2025-10-08 19:18:18 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759911498 on i-0e503213b83da35ba
+2025-10-08 19:18:18 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-08 19:18:51 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test types: 
+2025-10-08 19:20:02 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759911602 on i-00bbdecb77bed829b
+2025-10-08 19:20:02 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated network latency for instance i-00bbdecb77bed829b
+2025-10-08 19:20:16 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759911616 on i-0e503213b83da35ba
+2025-10-09 09:09:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:09:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:10:12 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:10:43 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:10:53 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:11:02 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759961462 on i-0e503213b83da35ba
+2025-10-09 09:11:02 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 09:11:13 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:11:28 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:11:28 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:11:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:11:59 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:12:30 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:13:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:13:13 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:13:15 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:13:43 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:13:59 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:14:08 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:14:12 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: chaos_test_20251009_034359 on i-0e503213b83da35ba
+2025-10-09 09:14:12 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 09:14:12 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:14:13 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:14:16 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759961656 on i-0e503213b83da35ba
+2025-10-09 09:14:16 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 09:14:16 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:14:36 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:14:36 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:15:07 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:15:37 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:16:07 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:16:37 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:17:07 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:17:37 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:18:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:19:06 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:19:13 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:19:27 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:19:58 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:20:12 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:20:14 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:20:20 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759962020 on i-0e503213b83da35ba
+2025-10-09 09:20:20 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 09:20:20 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:20:59 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:20:59 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:21:30 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:22:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:22:30 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:23:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:23:30 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:24:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:24:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:25:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:26:07 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759962367 on i-0e503213b83da35ba
+2025-10-09 09:26:07 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 09:26:20 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:26:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:27:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:28:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:29:13 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759962553 on i-00bbdecb77bed829b
+2025-10-09 09:29:13 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated network latency for instance i-00bbdecb77bed829b
+2025-10-09 09:29:24 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:29:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:29:48 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:30:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:30:42 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759962642 on i-0e503213b83da35ba
+2025-10-09 09:30:42 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 09:31:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:31:51 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759962711 on i-00bbdecb77bed829b
+2025-10-09 09:31:51 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 09:32:12 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:32:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:32:43 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:33:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:34:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:35:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:36:36 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:36:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:37:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:38:38 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:38:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:39:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:40:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:41:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:41:47 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:42:31 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759963351 on i-00bbdecb77bed829b
+2025-10-09 09:42:31 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 09:42:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:42:47 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:43:13 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:43:19 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759963399 on i-00bbdecb77bed829b
+2025-10-09 09:43:19 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 09:43:30 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:43:40 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:43:49 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:44:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:44:31 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:44:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:45:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test types: 
+2025-10-09 09:45:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:47:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:47:48 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:48:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:48:46 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759963726 on i-00bbdecb77bed829b
+2025-10-09 09:48:46 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 09:49:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:50:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:50:47 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:51:05 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:51:36 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:52:06 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:52:26 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:52:30 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:52:31 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:52:32 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:52:35 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:53:00 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:53:48 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.617, value=0.2%
+2025-10-09 09:53:53 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.617, value=0.2%
+2025-10-09 09:53:57 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:53:57 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:54:26 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:54:56 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:55:26 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:55:34 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test types: 
+2025-10-09 09:55:56 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:55:59 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759964159 on i-00bbdecb77bed829b
+2025-10-09 09:55:59 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 09:56:07 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:56:26 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:56:56 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:57:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:58:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:59:09 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:59:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 09:59:56 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 10:00:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 10:01:42 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 10:02:10 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test results: 
+2025-10-09 10:14:37 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.632, value=0.1%
+2025-10-09 10:14:42 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.632, value=0.1%
+2025-10-09 10:15:51 - cloud_monitor.chaos_routes - ERROR - Failed to get chaos test types: 
+2025-10-09 10:16:27 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759965387 on i-00bbdecb77bed829b
+2025-10-09 10:16:27 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 10:19:52 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759965592 on i-00bbdecb77bed829b
+2025-10-09 10:19:52 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 10:45:17 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759967117 on i-00bbdecb77bed829b
+2025-10-09 10:45:17 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 10:51:00 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.571, value=0.2%
+2025-10-09 10:54:45 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759967685 on i-0e503213b83da35ba
+2025-10-09 10:54:45 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 10:55:13 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: chaos_test_20251009_052506 on i-0e503213b83da35ba
+2025-10-09 10:55:13 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 10:55:52 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-00bbdecb77bed829b_1759967752 on i-00bbdecb77bed829b
+2025-10-09 10:55:52 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-00bbdecb77bed829b
+2025-10-09 12:25:33 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.569, value=0.2%
+2025-10-09 12:25:40 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.569, value=0.2%
+2025-10-09 12:29:10 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.640, value=0.1%
+2025-10-09 12:29:13 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.640, value=0.1%
+2025-10-09 12:34:42 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.640, value=0.1%
+2025-10-09 12:34:45 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.640, value=0.1%
+2025-10-09 14:20:10 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.575, value=0.2%
+2025-10-09 14:20:15 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.575, value=0.2%
+2025-10-09 14:20:35 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 14:20:36 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 14:20:39 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 14:20:40 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 14:20:41 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 14:20:41 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 14:20:45 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.645, value=0.2%
+2025-10-09 14:20:49 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.645, value=0.2%
+2025-10-09 14:20:55 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.645, value=0.2%
+2025-10-09 14:21:18 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759980078 on i-0e503213b83da35ba
+2025-10-09 14:21:18 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 14:21:44 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1759980104 on i-0e503213b83da35ba
+2025-10-09 14:21:44 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-09 14:30:13 - cloud_monitor.ec2_routes - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: local variable 'timedelta' referenced before assignment
+2025-10-09 14:30:18 - cloud_monitor.ec2_routes - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: local variable 'timedelta' referenced before assignment
+2025-10-09 14:30:20 - cloud_monitor.ec2_routes - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: local variable 'timedelta' referenced before assignment
+2025-10-09 14:30:24 - cloud_monitor.ec2_routes - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: local variable 'timedelta' referenced before assignment
+2025-10-09 14:30:26 - cloud_monitor.ec2_routes - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: local variable 'timedelta' referenced before assignment
+2025-10-09 14:30:45 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.575, value=0.2%
+2025-10-09 14:30:50 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.575, value=0.2%
+2025-10-09 14:30:55 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.575, value=0.2%
+2025-10-09 14:31:33 - cloud_monitor.ec2_routes - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: local variable 'timedelta' referenced before assignment
+2025-10-09 16:16:22 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 16:16:22 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-09 16:16:23 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:15:37 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 17:15:42 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 17:34:54 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 17:35:51 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:35:51 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:38:12 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:12 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:13 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:13 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:13 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:14 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:16 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.652, value=0.1%
+2025-10-13 17:38:19 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.652, value=0.1%
+2025-10-13 17:38:20 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:21 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:21 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:22 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:22 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:22 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:24 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:24 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.557, value=20.2%
+2025-10-13 17:38:25 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:25 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:25 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:26 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:26 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:28 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:28 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.598, value=17.9%
+2025-10-13 17:38:29 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:29 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:29 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.590
+2025-10-13 17:38:29 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:30 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:30 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:32 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:32 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:33 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:33 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:33 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.656, value=13.8%
+2025-10-13 17:38:34 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:34 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:36 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.835, value=0.7%
+2025-10-13 17:38:39 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:39 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:40 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-0e503213b83da35ba: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:40 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:40 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.571, value=82.0%
+2025-10-13 17:38:41 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:41 - cloud_monitor.ec2_manager - ERROR - Failed to get metrics for instance i-00bbdecb77bed829b: An error occurred (InvalidParameterCombination) when calling the GetMetricStatistics operation: You have requested up to 2016 datapoints, which exceeds the limit of 1440. You may reduce the datapoints requested by increasing Period, or decreasing the time range.
+2025-10-13 17:38:44 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.835, value=0.7%
+2025-10-13 17:44:18 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 17:44:24 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 17:44:28 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:44:28 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:44:30 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 17:44:32 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:44:32 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:44:33 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 17:44:57 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 17:44:59 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:44:59 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:45:27 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 17:45:31 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:45:31 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:45:57 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 17:45:59 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:45:59 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:46:29 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:46:29 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:46:59 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:46:59 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:47:37 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:47:37 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:48:34 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.832, value=0.7%
+2025-10-13 17:48:37 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:48:37 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:48:56 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.832, value=0.7%
+2025-10-13 17:48:58 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:48:58 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:49:27 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.788
+2025-10-13 17:49:29 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:49:29 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:49:57 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.788
+2025-10-13 17:50:00 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:50:00 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:50:24 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 17:50:26 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:50:26 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:50:27 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 17:50:30 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:50:30 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:50:56 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 17:50:58 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:50:58 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:51:03 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:51:03 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:51:14 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:51:14 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:51:45 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:51:45 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 17:52:16 - cloud_monitor.ml_routes - WARNING - Failed to get anomaly detection model info: 'AnomalyDetector' object has no attribute 'get_model_info'
+2025-10-13 17:52:16 - cloud_monitor.ml_routes - WARNING - Failed to get cost prediction model info: 'CostExplorer' object has no attribute 'get_ml_model_info'
+2025-10-13 18:04:26 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:04:30 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:04:40 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:04:56 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:05:11 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:05:26 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:05:29 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:05:41 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:05:56 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:08:39 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.835, value=0.7%
+2025-10-13 18:08:43 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.835, value=0.7%
+2025-10-13 18:08:55 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.835, value=0.7%
+2025-10-13 18:09:10 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:09:25 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:09:40 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:09:55 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:10:10 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:10:25 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:10:40 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:10:59 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:13:02 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.826, value=0.7%
+2025-10-13 18:13:18 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.826, value=0.7%
+2025-10-13 18:13:28 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.826, value=0.7%
+2025-10-13 18:13:41 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.826, value=0.7%
+2025-10-13 18:13:50 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.826, value=0.7%
+2025-10-13 18:14:07 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.788
+2025-10-13 18:14:22 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.788
+2025-10-13 18:15:14 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.551, value=0.1%
+2025-10-13 18:15:18 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.551, value=0.1%
+2025-10-13 18:15:29 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.551, value=0.1%
+2025-10-13 18:15:32 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.551, value=0.1%
+2025-10-13 18:15:45 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.551, value=0.1%
+2025-10-13 18:15:59 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.551, value=0.1%
+2025-10-13 18:18:14 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:18:28 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:18:44 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:18:58 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:19:14 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.789
+2025-10-13 18:19:29 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.789
+2025-10-13 18:19:44 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.789
+2025-10-13 18:19:59 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.789
+2025-10-13 18:20:14 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 18:20:29 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 18:20:45 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 18:20:59 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.555, value=0.1%
+2025-10-13 18:25:34 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:25:38 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:25:43 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:25:49 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 18:28:12 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.834, value=0.7%
+2025-10-13 18:28:40 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.834, value=0.7%
+2025-10-13 18:28:43 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.834, value=0.7%
+2025-10-13 18:28:53 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.834, value=0.7%
+2025-10-13 18:28:56 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.834, value=0.7%
+2025-10-13 18:29:18 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:29:21 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:29:34 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:29:49 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:30:05 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.558, value=0.1%
+2025-10-13 18:30:19 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.558, value=0.1%
+2025-10-13 18:30:34 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.558, value=0.1%
+2025-10-13 18:30:50 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.558, value=0.1%
+2025-10-13 18:33:35 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.836, value=0.7%
+2025-10-13 18:34:35 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.790
+2025-10-13 18:35:24 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:35:28 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:35:32 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:35:39 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:35:54 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:35:56 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
+2025-10-13 18:35:57 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-13 18:36:12 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
+2025-10-13 18:36:27 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
+2025-10-13 18:36:42 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
+2025-10-13 18:38:41 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.832, value=0.7%
+2025-10-13 18:38:46 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.832, value=0.7%
+2025-10-13 18:38:56 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.832, value=0.7%
+2025-10-13 18:39:12 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 18:39:26 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 18:39:42 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 18:39:57 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.791
+2025-10-13 18:40:12 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.564, value=0.1%
+2025-10-13 18:40:26 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.564, value=0.1%
+2025-10-13 18:40:41 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.564, value=0.1%
+2025-10-13 18:40:57 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.564, value=0.1%
+2025-10-13 18:44:58 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.751
+2025-10-13 18:45:12 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.562, value=0.1%
+2025-10-13 18:45:27 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.562, value=0.1%
+2025-10-13 18:45:40 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.562, value=0.1%
+2025-10-13 18:45:54 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.562, value=0.1%
+2025-10-13 18:48:21 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:48:35 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:48:40 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:48:52 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.828, value=0.7%
+2025-10-13 18:49:37 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.749
+2025-10-13 18:49:41 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.749
+2025-10-13 18:51:11 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.676
+2025-10-13 18:51:25 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.676
+2025-10-13 18:52:09 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.582, value=0.2%
+2025-10-13 18:52:10 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.685
+2025-10-13 18:52:23 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.582, value=0.2%
+2025-10-13 18:52:24 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.685
+2025-10-13 18:52:27 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.582, value=0.2%
+2025-10-13 18:52:28 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.685
+2025-10-13 18:52:42 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.582, value=0.2%
+2025-10-13 18:52:43 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.685
+2025-10-13 18:52:45 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.582, value=0.2%
+2025-10-13 18:52:46 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.685
+2025-10-13 18:52:59 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.582, value=0.2%
+2025-10-13 18:53:00 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.699
+2025-10-13 18:53:15 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.699
+2025-10-13 18:53:20 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.699
+2025-10-13 18:53:35 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.699
+2025-10-13 18:53:38 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.699
+2025-10-13 18:53:52 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-00bbdecb77bed829b: score=0.699
+2025-10-13 18:55:56 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.558, value=0.1%
+2025-10-13 18:58:07 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.825, value=0.7%
+2025-10-13 18:58:20 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.825, value=0.7%
+2025-10-13 18:58:30 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.825, value=0.7%
+2025-10-13 18:58:44 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.825, value=0.7%
+2025-10-13 18:59:00 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.825, value=0.7%
+2025-10-13 18:59:00 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.750
+2025-10-13 18:59:16 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.750
+2025-10-13 18:59:31 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.750
+2025-10-13 18:59:46 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.750
+2025-10-13 19:00:01 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 19:00:16 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 19:00:31 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 19:00:46 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.559, value=0.1%
+2025-10-13 19:03:04 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.824, value=0.7%
+2025-10-13 19:03:19 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.824, value=0.7%
+2025-10-13 19:03:34 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.824, value=0.7%
+2025-10-13 19:03:49 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-0e503213b83da35ba: score=0.824, value=0.7%
+2025-10-13 19:04:05 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.747
+2025-10-13 19:04:20 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.747
+2025-10-13 19:04:27 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.747
+2025-10-13 19:04:42 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.747
+2025-10-13 19:04:57 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.747
+2025-10-13 19:05:05 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.552, value=0.1%
+2025-10-13 19:05:20 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.552, value=0.1%
+2025-10-13 19:05:35 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.552, value=0.1%
+2025-10-13 19:05:49 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.552, value=0.1%

@@ -140,13 +140,18 @@ class ChaosManager:
             test.last_executed = datetime.utcnow()
             
             # Create test result
+            execution_timestamp = datetime.utcnow()
             test_result = ChaosTestResult(
                 test_id=test.test_id,
-                execution_time=datetime.utcnow(),
+                execution_time=execution_timestamp,
                 success=test_details.get('success', False),
                 details=test_details,
                 recovery_time=test_details.get('recovery_time'),
-                impact_assessment=test_details.get('impact_assessment', 'Unknown impact')
+                impact_assessment=test_details.get('impact_assessment', 'Unknown impact'),
+                start_time=execution_timestamp,
+                end_time=execution_timestamp,
+                resource_id=test.resource_id,
+                status="completed"
             )
             
             # Add to history
@@ -157,13 +162,19 @@ class ChaosManager:
             
         except Exception as e:
             logger.error(f"Failed to execute chaos test {test.test_id}: {str(e)}")
+            execution_timestamp = datetime.utcnow()
             return ChaosTestResult(
                 test_id=test.test_id,
-                execution_time=datetime.utcnow(),
+                execution_time=execution_timestamp,
                 success=False,
                 details={"error": str(e)},
                 recovery_time=None,
-                impact_assessment="Test execution failed"
+                impact_assessment="Test execution failed",
+                start_time=execution_timestamp,
+                end_time=execution_timestamp,
+                resource_id=test.resource_id,
+                status="failed",
+                error_message=str(e)
             )
     
     def _execute_instance_termination(self, instance_id: str) -> Dict[str, Any]:

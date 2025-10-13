@@ -157,7 +157,7 @@ async def get_cost_optimization_suggestions(
                             
                             if cpu_metrics:
                                 # Filter out None values and ensure we have valid data
-                                valid_metrics = [m for m in cpu_metrics if m.value is not None]
+                                valid_metrics = [m for m in cpu_metrics if m is not None and hasattr(m, 'value') and m.value is not None]
                                 if valid_metrics:
                                     avg_cpu = sum(m.value for m in valid_metrics) / len(valid_metrics)
                                     max_cpu = max(m.value for m in valid_metrics)
@@ -171,7 +171,7 @@ async def get_cost_optimization_suggestions(
                                             suggested_cost = _estimate_instance_cost(suggested_type)
                                             monthly_savings = (instance_cost - suggested_cost) * 730  # hours per month
                                             
-                                            if monthly_savings >= min_savings:
+                                            if monthly_savings is not None and monthly_savings >= (min_savings or 0):
                                                 suggestions.append(CostOptimizationSuggestion(
                                                     suggestion_id=f"downsize_{instance.instance_id}",
                                                     resource_id=instance.instance_id,
@@ -189,7 +189,7 @@ async def get_cost_optimization_suggestions(
                                         instance_cost = _estimate_instance_cost(instance.instance_type)
                                         monthly_savings = instance_cost * 730
                                         
-                                        if monthly_savings >= min_savings:
+                                        if monthly_savings is not None and monthly_savings >= (min_savings or 0):
                                             suggestions.append(CostOptimizationSuggestion(
                                                 suggestion_id=f"stop_{instance.instance_id}",
                                                 resource_id=instance.instance_id,
@@ -209,8 +209,8 @@ async def get_cost_optimization_suggestions(
                 logger.warning(f"Failed to analyze EC2 instances: {str(e)}")
         
         # Filter by minimum savings
-        if min_savings > 0:
-            suggestions = [s for s in suggestions if s.estimated_monthly_savings >= min_savings]
+        if min_savings is not None and min_savings > 0:
+            suggestions = [s for s in suggestions if s.estimated_monthly_savings is not None and s.estimated_monthly_savings >= min_savings]
         
         # Sort by estimated savings (highest first)
         suggestions.sort(key=lambda x: x.estimated_monthly_savings, reverse=True)

@@ -203,7 +203,8 @@ class CostExplorer:
                 'change_percentage': round(change_percentage, 2),
                 'first_week_average': round(first_week_avg, 2),
                 'last_week_average': round(last_week_avg, 2),
-                'total_days': len(costs)
+                'total_days': len(costs),
+                'daily': costs  # Add the daily cost values for frontend charts
             }
             
         except Exception as e:

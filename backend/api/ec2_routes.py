@@ -86,9 +86,10 @@ async def get_instance_metrics(
         end_time = datetime.utcnow()
         start_time = end_time - timedelta(hours=hours)
         
-        # Get CPU utilization using the dedicated method
-        cpu_values = ec2_manager.get_cpu_utilization(instance_id, hours)
-        cpu_utilization = max(cpu_values) if cpu_values else 0.0  # Get the highest CPU value
+        # Get CPU time-series data for charts
+        cpu_metrics = ec2_manager.get_instance_metrics(
+            instance_id, 'CPUUtilization', start_time, end_time, 300  # 5-minute periods
+        )
         
         # Get network metrics using the dedicated method
         network_metrics = ec2_manager.get_network_metrics(instance_id, hours)
@@ -98,9 +99,34 @@ async def get_instance_metrics(
         memory_utilization = random.uniform(30, 70)  # Demo memory
         disk_utilization = random.uniform(10, 50)    # Demo disk
         
-        # If no real CPU data, generate some realistic demo data
-        if cpu_utilization == 0.0:
-            cpu_utilization = random.uniform(20, 85)  # Random CPU between 20-85%
+        # Calculate current utilization from latest data point
+        cpu_utilization = cpu_metrics[-1].value if cpu_metrics else random.uniform(20, 85)
+        
+        # Prepare time-series data for charts
+        cpu_chart_data = [{"timestamp": m.timestamp.isoformat(), "value": m.value} for m in cpu_metrics]
+        
+        # Generate demo time-series for memory and disk
+        import random
+        
+        def generate_demo_timeseries(base_value, hours, periods=20):
+            """Generate realistic demo time-series data"""
+            data = []
+            time_step = timedelta(hours=hours) / periods
+            current_time = start_time
+            
+            for i in range(periods):
+                # Add some realistic variation
+                variation = random.uniform(-5, 5)
+                value = max(0, min(100, base_value + variation + random.uniform(-10, 10)))
+                data.append({
+                    "timestamp": current_time.isoformat(),
+                    "value": round(value, 2)
+                })
+                current_time += time_step
+            return data
+        
+        memory_chart_data = generate_demo_timeseries(memory_utilization, hours)
+        disk_chart_data = generate_demo_timeseries(disk_utilization, hours)
         
         # Get network data
         network_in = sum(network_metrics.get('network_in', [])) if network_metrics.get('network_in') else random.uniform(1000000, 10000000)
@@ -114,7 +140,13 @@ async def get_instance_metrics(
             "network_in": int(network_in),
             "network_out": int(network_out),
             "timestamp": end_time.isoformat(),
-            "period_hours": hours
+            "period_hours": hours,
+            # Add chart data for frontend
+            "chart_data": {
+                "cpu": cpu_chart_data,
+                "memory": memory_chart_data,
+                "disk": disk_chart_data
+            }
         }
         
         logger.info(f"Retrieved metrics for {instance_id}: CPU={cpu_utilization:.2f}%")

@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     cost_optimization_enabled: bool = True
     
     # Chaos Monkey Configuration
-    chaos_monkey_enabled: bool = False
+    chaos_monkey_enabled: bool = True
     chaos_monkey_probability: float = 0.1
     
     class Config:
@@ -77,3 +77,7 @@ def load_env_vars():
 
 # Load environment variables on import
 load_env_vars()
+
+def get_config():
+    """Get the global configuration instance"""
+    return settings

@@ -8,14 +8,14 @@ import logging
 
 # Import routers and utils with support for direct script execution
 try:
-    from api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes
+    from api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes, logs_routes, ai_insights_routes, enhanced_alert_routes, optimization_routes
     from utils.config import settings
     from utils.logger import setup_logging
     from utils.rate_limit import SimpleRateLimiter
 except ImportError:  # Allow running as: python backend/main.py
     import os, sys
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
-    from backend.api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes
+    from backend.api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes, logs_routes, ai_insights_routes, enhanced_alert_routes, optimization_routes
     from backend.utils.config import settings
     from backend.utils.logger import setup_logging
     from backend.utils.rate_limit import SimpleRateLimiter
@@ -61,8 +61,12 @@ app.include_router(ec2_routes.router, prefix="/api/v1/ec2", tags=["EC2 Managemen
 app.include_router(cost_routes.router, prefix="/api/v1/costs", tags=["Cost Management"])
 app.include_router(monitoring_routes.router, prefix="/api/v1/monitoring", tags=["Resource Monitoring"])
 app.include_router(alert_routes.router, prefix="/api/v1/alerts", tags=["Alerting System"])
+app.include_router(enhanced_alert_routes.router, prefix="/api/v1/enhanced-alerts", tags=["Enhanced Alerting"])
 app.include_router(ml_routes.router, prefix="/api/v1/ml", tags=["AI/ML Features"])
+app.include_router(ai_insights_routes.router, prefix="/api/v1/ai-insights", tags=["AI Insights"])
 app.include_router(chaos_routes.router, prefix="/api/v1/chaos", tags=["Chaos Engineering"])
+app.include_router(logs_routes.router, prefix="/api/v1/logs", tags=["Log Management"])
+app.include_router(optimization_routes.router, tags=["Intelligent Optimization"])
 
 @app.get("/")
 def root():

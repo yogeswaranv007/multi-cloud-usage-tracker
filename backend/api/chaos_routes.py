@@ -16,6 +16,123 @@ router = APIRouter()
 # Global chaos manager instance
 chaos_manager = ChaosManager()
 
+# Global storage for test results as backup
+global_test_results = []
+
+# Simple debug endpoint to check results
+@router.get("/debug/simple_results")
+async def get_simple_results():
+    """Simple endpoint to return all stored results"""
+    try:
+        # Test chaos_manager method
+        manager_results = []
+        try:
+            manager_results = chaos_manager.get_test_results()
+        except Exception as e:
+            logger.error(f"Error getting results from chaos_manager: {str(e)}")
+        
+        return {
+            "chaos_manager_results": len(manager_results),
+            "global_results": len(global_test_results),
+            "global_results_data": [
+                {
+                    "test_id": r.test_id,
+                    "execution_time": r.execution_time.isoformat(),
+                    "resource_id": getattr(r, 'resource_id', None)
+                } for r in global_test_results
+            ]
+        }
+    except Exception as e:
+        import traceback
+        logger.error(f"Debug endpoint error: {str(e)}")
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        return {"error": str(e), "traceback": traceback.format_exc()}
+
+# Working results endpoint with different path to avoid routing conflicts
+@router.get("/results", response_model=List[ChaosTestResult])
+async def get_chaos_test_results(
+    test_id: Optional[str] = Query(None, description="Filter by test ID"),
+    resource_id: Optional[str] = Query(None, description="Filter by resource ID"),
+    status: Optional[str] = Query(None, description="Filter by execution status"),
+    hours: int = Query(24, description="Number of hours to look back", ge=1, le=168)
+):
+    """List chaos test execution results - working endpoint"""
+    try:
+        logger.info("Getting chaos test results from working endpoint")
+        
+        # Get all results
+        manager_results = chaos_manager.get_test_results()
+        all_results = manager_results + global_test_results
+        
+        # Remove duplicates
+        seen = set()
+        unique_results = []
+        for result in all_results:
+            key = (result.test_id, result.execution_time.isoformat())
+            if key not in seen:
+                seen.add(key)
+                unique_results.append(result)
+        
+        # Apply filters
+        if test_id:
+            unique_results = [r for r in unique_results if r.test_id == test_id]
+        
+        if resource_id:
+            unique_results = [r for r in unique_results if getattr(r, 'resource_id', None) == resource_id]
+        
+        if status:
+            unique_results = [r for r in unique_results if getattr(r, 'status', None) == status]
+        
+        # Sort by execution time (newest first)
+        unique_results.sort(
+            key=lambda x: x.execution_time, 
+            reverse=True
+        )
+        
+        return unique_results
+        
+    except Exception as e:
+        import traceback
+        logger.error(f"Failed to get chaos test results: {str(e)}")
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail=f"Failed to get chaos test results: {str(e)}")
+
+# Working tests endpoint 
+@router.get("/test-list", response_model=List[ChaosTest])
+async def get_chaos_tests_list():
+    """List all chaos tests - working endpoint"""
+    try:
+        logger.info("Getting chaos tests from working endpoint")
+        tests = chaos_manager.list_tests()
+        return tests
+    except Exception as e:
+        import traceback
+        logger.error(f"Failed to get chaos tests: {str(e)}")
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        return []
+
+# Working test types endpoint
+@router.get("/test-types", response_model=Dict[str, Any])
+async def get_chaos_test_types_working():
+    """Get chaos test types - working endpoint"""
+    try:
+        logger.info("Getting chaos test types from working endpoint")
+        return {
+            "test_types": {
+                "cpu_spike": "Simulate high CPU usage",
+                "memory_leak": "Simulate memory exhaustion", 
+                "disk_fill": "Fill disk space",
+                "network_delay": "Add network latency",
+                "service_stop": "Stop critical services"
+            },
+            "failure_types": ["cpu_spike", "memory_leak", "disk_fill", "network_delay", "service_stop"]
+        }
+    except Exception as e:
+        import traceback
+        logger.error(f"Failed to get chaos test types: {str(e)}")
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        return {"test_types": {}, "failure_types": []}
+
 @router.post("/tests", response_model=ChaosTest)
 async def create_chaos_test(test: ChaosTest):
     """Create a new chaos test configuration"""
@@ -73,6 +190,73 @@ async def list_chaos_tests(
     except Exception as e:
         logger.error(f"Failed to list chaos tests: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to list chaos tests: {str(e)}")
+
+@router.get("/tests/results", response_model=List[ChaosTestResult])
+async def list_chaos_test_results(
+    test_id: Optional[str] = Query(None, description="Filter by test ID"),
+    resource_id: Optional[str] = Query(None, description="Filter by resource ID"),
+    status: Optional[str] = Query(None, description="Filter by execution status"),
+    hours: int = Query(24, description="Number of hours to look back", ge=1, le=168)
+):
+    """List chaos test execution results"""
+    try:
+        logger.info("Listing chaos test results")
+        
+        end_time = datetime.utcnow()
+        start_time = end_time - timedelta(hours=hours)
+        logger.info(f"Time window: {start_time} to {end_time}")
+        
+        logger.info("Getting results from chaos manager...")
+        results = chaos_manager.get_test_results()
+        logger.info(f"Got {len(results)} results from chaos manager")
+        
+        logger.info(f"Global test results: {len(global_test_results)}")
+        
+        # Combine with global results as backup
+        all_results = results + global_test_results
+        logger.info(f"Total combined results: {len(all_results)}")
+        
+        # Remove duplicates based on test_id and execution_time
+        seen = set()
+        unique_results = []
+        for result in all_results:
+            key = (result.test_id, result.execution_time.isoformat())
+            if key not in seen:
+                seen.add(key)
+                unique_results.append(result)
+        
+        # Filter by time - handle None start_time and potential future dates
+        filtered_results = []
+        for result in unique_results:
+            time_to_check = result.start_time if result.start_time else result.execution_time
+            
+            # Allow results that are within the time window OR that appear to be from future
+            if time_to_check >= start_time or time_to_check > end_time:
+                filtered_results.append(result)
+            
+        # Apply additional filters
+        if test_id:
+            filtered_results = [result for result in filtered_results if result.test_id == test_id]
+        
+        if resource_id:
+            filtered_results = [result for result in filtered_results if result.resource_id == resource_id]
+        
+        if status:
+            filtered_results = [result for result in filtered_results if result.status == status]
+        
+        # Sort by start time (newest first), handle None values  
+        filtered_results.sort(
+            key=lambda x: x.start_time if x.start_time else x.execution_time, 
+            reverse=True
+        )
+        
+        return filtered_results
+        
+    except Exception as e:
+        import traceback
+        logger.error(f"Failed to list chaos test results: {str(e)}")
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail=f"Failed to list chaos test results: {str(e)}")
 
 @router.get("/tests/{test_id}", response_model=ChaosTest)
 async def get_chaos_test(test_id: str):
@@ -255,47 +439,6 @@ async def execute_scheduled_chaos_tests(
         logger.error(f"Failed to execute scheduled chaos tests: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to execute scheduled chaos tests: {str(e)}")
 
-@router.get("/tests/results", response_model=List[ChaosTestResult])
-async def list_chaos_test_results(
-    test_id: Optional[str] = Query(None, description="Filter by test ID"),
-    resource_id: Optional[str] = Query(None, description="Filter by resource ID"),
-    status: Optional[str] = Query(None, description="Filter by execution status"),
-    hours: int = Query(24, description="Number of hours to look back", ge=1, le=168)
-):
-    """List chaos test execution results"""
-    try:
-        logger.info("Listing chaos test results")
-        
-        end_time = datetime.utcnow()
-        start_time = end_time - timedelta(hours=hours)
-        
-        results = chaos_manager.get_test_results()
-        
-        # Filter by time
-        filtered_results = [
-            result for result in results 
-            if result.start_time >= start_time
-        ]
-        
-        # Apply additional filters
-        if test_id:
-            filtered_results = [result for result in filtered_results if result.test_id == test_id]
-        
-        if resource_id:
-            filtered_results = [result for result in filtered_results if result.resource_id == resource_id]
-        
-        if status:
-            filtered_results = [result for result in filtered_results if result.status == status]
-        
-        # Sort by start time (newest first)
-        filtered_results.sort(key=lambda x: x.start_time, reverse=True)
-        
-        return filtered_results
-        
-    except Exception as e:
-        logger.error(f"Failed to list chaos test results: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Failed to list chaos test results: {str(e)}")
-
 @router.get("/tests/results/{execution_id}", response_model=ChaosTestResult)
 async def get_chaos_test_result(execution_id: str):
     """Get a specific chaos test execution result"""
@@ -408,6 +551,8 @@ async def simulate_resource_failure(
         result = chaos_manager.execute_chaos_test(simulation_test)
         
         if result:
+            # Store result in global backup as well
+            global_test_results.append(result)
             logger.info(f"Failure simulation completed for resource {resource_id}")
             return result
         else:
