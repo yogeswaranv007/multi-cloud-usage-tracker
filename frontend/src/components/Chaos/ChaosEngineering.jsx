@@ -26,6 +26,7 @@ import {
 import ApiService from '../../services/ApiService'
 
 const ChaosEngineering = () => {
+  const [cloudProvider, setCloudProvider] = useState('aws')
   const [tests, setTests] = useState([])
   const [results, setResults] = useState([])
   const [testTypes, setTestTypes] = useState([])
@@ -96,19 +97,44 @@ const ChaosEngineering = () => {
     }
   }
 
+  const loadInstances = async () => {
+    try {
+      let instancesData = { instances: [] }
+      if (cloudProvider === 'aws') {
+        instancesData = await ApiService.getEC2Instances().catch(() => ({ instances: [] }))
+      } else if (cloudProvider === 'azure') {
+        const azureVMs = await ApiService.getAzureVMs().catch(() => [])
+        instancesData = { 
+          instances: azureVMs.map(vm => ({
+            InstanceId: vm.id || vm.name,
+            Tags: [{ Key: 'Name', Value: vm.name }],
+            InstanceType: vm.size,
+            State: { Name: vm.power_state }
+          }))
+        }
+      }
+      setInstances(instancesData.instances || [])
+    } catch (err) {
+      console.error('Error loading instances:', err)
+      setInstances([])
+    }
+  }
+
   const loadData = async () => {
     try {
       setLoading(true)
       setError(null)
       
       // Load all data in parallel
-      const [tests, allResults, types, health, instancesData] = await Promise.all([
+      const [tests, allResults, types, health] = await Promise.all([
         ApiService.getChaosTests().catch(() => []),
         ApiService.getChaosResults().catch(() => []),
         ApiService.getChaosTestTypes().catch(() => []),
-        ApiService.getChaosHealth().catch(() => ({ status: 'unknown' })),
-        ApiService.getEC2Instances().catch(() => ({ instances: [] }))
+        ApiService.getChaosHealth().catch(() => ({ status: 'unknown' }))
       ])
+      
+      // Load instances based on selected provider
+      await loadInstances()
       
       // Get cached results from localStorage and merge
       const cachedResults = JSON.parse(localStorage.getItem('chaosTestResults') || '[]')
@@ -125,7 +151,6 @@ const ChaosEngineering = () => {
       setResults(uniqueResults)
       setTestTypes(types)
       setHealthStatus(health.status)
-      setInstances(instancesData.instances || [])
       setChaosHealth(health)
     } catch (err) {
       console.error('Error loading chaos data:', err)
@@ -140,6 +165,10 @@ const ChaosEngineering = () => {
     const interval = setInterval(loadData, 30000)
     return () => clearInterval(interval)
   }, [])
+
+  useEffect(() => {
+    loadInstances()
+  }, [cloudProvider])
 
   const createTest = async (e) => {
     e.preventDefault()
@@ -258,16 +287,39 @@ const ChaosEngineering = () => {
                   <p className="text-red-100 mt-1">Test system resilience and identify weaknesses</p>
                 </div>
               </div>
-              <div className="text-right">
-                <div className={`flex items-center gap-2 text-lg font-semibold`}>
-                  <Shield className={`w-5 h-5 ${getHealthColor(healthStatus)}`} />
-                  <span className="text-white">
-                    System {healthStatus || 'Unknown'}
-                  </span>
+              
+              {/* Cloud Provider Toggle */}
+              <div className="flex items-center space-x-6">
+                <div className="flex items-center space-x-3">
+                  <span className="text-white text-sm font-medium">Cloud Provider:</span>
+                  <div className="flex space-x-1 bg-white/20 rounded-lg p-1">
+                    {['aws', 'azure'].map((provider) => (
+                      <button
+                        key={provider}
+                        onClick={() => setCloudProvider(provider)}
+                        className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                          cloudProvider === provider
+                            ? 'bg-white text-red-600 shadow-sm'
+                            : 'text-white hover:bg-white/20'
+                        }`}
+                      >
+                        {provider.toUpperCase()}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <p className="text-red-100 text-sm mt-1">
-                  {results.length} tests executed
-                </p>
+                
+                <div className="text-right">
+                  <div className={`flex items-center gap-2 text-lg font-semibold`}>
+                    <Shield className={`w-5 h-5 ${getHealthColor(healthStatus)}`} />
+                    <span className="text-white">
+                      System {healthStatus || 'Unknown'}
+                    </span>
+                  </div>
+                  <p className="text-red-100 text-sm mt-1">
+                    {results.length} tests executed
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -363,6 +415,19 @@ const ChaosEngineering = () => {
                 </div>
                 <div className="bg-orange-50 p-3 rounded-xl">
                   <Activity className="w-6 h-6 text-orange-600" />
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 hover:shadow-xl transition-shadow">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-gray-500 text-sm font-medium">Cloud Provider</p>
+                  <p className="text-2xl font-bold text-purple-600">{cloudProvider.toUpperCase()}</p>
+                  <p className="text-sm text-gray-500">{instances.length} resources</p>
+                </div>
+                <div className="bg-purple-50 p-3 rounded-xl">
+                  <Server className="w-6 h-6 text-purple-600" />
                 </div>
               </div>
             </div>

@@ -1,22 +1,28 @@
-# 🚀 Cloud Monitor - College Mini Project
+# 🚀 Cloud Monitor - Multi-Cloud Monitoring System
 
-**Advanced Cloud Resource Monitoring with AI/ML Capabilities**
+**Advanced Multi-Cloud Resource Monitoring with AI/ML Capabilities**
 
-A comprehensive cloud monitoring system built with FastAPI that provides real-time resource monitoring, cost optimization, AI-powered anomaly detection, smart alerting, and chaos engineering capabilities.
+A comprehensive multi-cloud monitoring system built with FastAPI and React that provides unified resource monitoring across AWS and Azure, cost optimization, AI-powered anomaly detection, smart alerting, and chaos engineering capabilities.
 
 ## 🎯 Project Overview
 
-This project demonstrates a production-ready cloud monitoring solution that combines traditional monitoring with cutting-edge AI/ML features. It's designed to help organizations monitor their cloud infrastructure, optimize costs, and improve system reliability through intelligent automation.
+This project demonstrates a production-ready multi-cloud monitoring solution that combines traditional monitoring with cutting-edge AI/ML features. It provides a unified interface to monitor AWS and Azure infrastructure, optimize costs across providers, and improve system reliability through intelligent automation and chaos engineering.
 
 ## ✨ Features Implemented
 
+### 🌐 **Multi-Cloud Integration**
+- ✅ **Unified AWS & Azure Management** - Single interface for both cloud providers
+- ✅ **Provider Switching** - Seamless switching between AWS, Azure, and unified views
+- ✅ **Multi-Cloud Cost Comparison** - Side-by-side cost analysis across providers
+- ✅ **Centralized Resource Management** - Unified dashboard for all cloud resources
+
 ### 🔍 **Core Monitoring Features**
-- ✅ **Real-time Resource Usage Monitoring** - Live monitoring of EC2 instances, CPU, memory, and network metrics
-- ✅ **Billing and Cost Tracking per Service** - Detailed cost analysis and usage tracking
-- ✅ **Threshold-Based Alerting** - Configurable alerts based on resource thresholds
+- ✅ **Real-time Resource Usage Monitoring** - Live monitoring of EC2 instances and Azure VMs
+- ✅ **Multi-Cloud Billing and Cost Tracking** - Detailed cost analysis across AWS and Azure
+- ✅ **Threshold-Based Alerting** - Configurable alerts for both cloud providers
 - ✅ **Log Monitoring and Display** - Comprehensive logging system with file and console output
-- ✅ **Custom Alerts via Email/Slack** - Multi-channel notification system
-- ✅ **Cloud Dashboard UI** - Beautiful, responsive web interface
+- ✅ **Multi-Channel Notifications** - Email, Service Bus, and Event Grid alerts
+- ✅ **Responsive Web Dashboard** - Beautiful, modern React interface
 
 ### 🤖 **AI/ML Intelligence Features**
 - ✅ **AI/ML-Based Anomaly Detection** - Machine learning models to detect unusual patterns in resource usage and costs
@@ -36,11 +42,26 @@ This project demonstrates a production-ready cloud monitoring solution that comb
 - **FastAPI** - Modern, fast web framework for building APIs with Python
 - **Uvicorn** - Lightning-fast ASGI server implementation
 
-### **AWS Integration**
-- **Boto3** - AWS SDK for Python
-- **CloudWatch** - Monitoring and observability
-- **Cost Explorer** - Cost and usage analysis
-- **EC2** - Virtual server management
+### **Multi-Cloud Integration**
+- **AWS Services**
+  - **Boto3** - AWS SDK for Python
+  - **CloudWatch** - Monitoring and observability  
+  - **Cost Explorer** - Cost and usage analysis
+  - **EC2** - Virtual server management
+  - **SNS** - Simple Notification Service
+
+- **Azure Services**
+  - **Azure SDK** - Azure libraries for Python
+  - **Azure Monitor** - Metrics and performance monitoring
+  - **Azure Cost Management** - Billing and cost analysis
+  - **Azure Compute** - Virtual machine management
+  - **Azure Communication Services** - Email and notifications
+
+### **Frontend Framework**
+- **React 18** - Modern UI library with hooks and context
+- **Vite** - Fast build tool and development server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Recharts** - Composable charting library for React
 
 ### **AI/ML Libraries**
 - **Scikit-learn** - Machine learning library for anomaly detection

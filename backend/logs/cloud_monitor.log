@@ -530,3 +530,133 @@ AssertionError
 2025-10-13 19:10:24 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
 2025-10-13 19:10:39 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
 2025-10-13 19:10:54 - cloud_monitor.anomaly_detection - WARNING - CPU anomaly detected for instance i-00bbdecb77bed829b: score=0.560, value=0.1%
+2025-10-14 10:36:08 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.721
+2025-10-14 10:36:22 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.721
+2025-10-14 10:36:37 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.721
+2025-10-14 10:37:35 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1760398655 on i-0e503213b83da35ba
+2025-10-14 10:37:35 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-14 10:41:30 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.504
+2025-10-14 11:55:20 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 11:56:21 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:05:09 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:06:10 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.506
+2025-10-14 12:06:25 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.506
+2025-10-14 12:06:40 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.506
+2025-10-14 12:06:55 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.506
+2025-10-14 12:17:04 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:21:27 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.496
+2025-10-14 12:21:43 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.496
+2025-10-14 12:21:58 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.496
+2025-10-14 12:22:36 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'get_cost_analysis'
+2025-10-14 12:22:45 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'get_health_status'
+2025-10-14 12:22:55 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'list_compute_resources'
+2025-10-14 12:24:19 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'get_cost_analysis'
+2025-10-14 12:24:21 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'get_health_status'
+2025-10-14 12:24:23 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'list_compute_resources'
+2025-10-14 12:24:25 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'get_cost_analysis'
+2025-10-14 12:24:30 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'get_cost_analysis'
+2025-10-14 12:24:33 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'get_cost_analysis'
+2025-10-14 12:31:07 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'get_cost_analysis'
+2025-10-14 12:31:27 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.495
+2025-10-14 12:32:07 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'get_health_status'
+2025-10-14 12:33:15 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:17 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:19 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:21 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:23 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:25 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:30 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:32 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:34 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:37 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:39 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:33:41 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:36:13 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.495
+2025-10-14 12:36:28 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.495
+2025-10-14 12:36:43 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.495
+2025-10-14 12:36:58 - cloud_monitor.anomaly_detection - WARNING - Network anomaly detected for instance i-0e503213b83da35ba: score=0.495
+2025-10-14 12:40:48 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:41:06 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:06 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:06 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:06 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:06 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:06 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:12 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:12 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:12 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:13 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:13 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:13 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:13 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:14 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:14 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:14 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:18 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:18 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:18 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:19 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:19 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:19 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:21 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:21 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:21 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:22 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:22 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:22 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:39 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:39 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:39 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:43 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:43 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:41:43 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:50:59 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:12 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:12 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:12 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:12 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:12 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:12 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:19 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:19 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:19 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:21 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:21 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:21 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:29 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:29 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:29 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:33 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:33 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:33 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:42 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:42 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:42 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:48 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:48 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:48 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:49 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:49 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:49 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:53:51 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:03 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:03 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:03 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:07 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:07 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:07 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:44 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:44 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:44 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:55 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:55 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:55 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:56 - cloud_monitor.ml_routes - WARNING - Failed to get real cost data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:56 - cloud_monitor.ml_routes - WARNING - Failed to get real health data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 12:55:56 - cloud_monitor.ml_routes - WARNING - Failed to get real resource data, using demo data: 'NoneType' object has no attribute 'is_available'
+2025-10-14 13:01:25 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 13:49:02 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 14:42:48 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1760413368 on i-0e503213b83da35ba
+2025-10-14 14:42:48 - cloud_monitor.chaos_manager - WARNING - Chaos test: Simulated CPU spike for instance i-0e503213b83da35ba
+2025-10-14 14:43:01 - cloud_monitor.chaos_manager - WARNING - Executing chaos test: simulation_i-0e503213b83da35ba_1760413381 on i-0e503213b83da35ba
+2025-10-15 10:26:17 - cloud_monitor.ec2_manager - ERROR - Failed to list EC2 instances: Could not connect to the endpoint URL: "https://ec2.ap-south-1.amazonaws.com/"

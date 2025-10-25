@@ -256,3 +256,13 @@ class AlertManager:
         logger.info(f"Cleaned up {removed_count} old alerts")
         return removed_count
 
+
+# Create a singleton instance for import
+try:
+    from .sns_manager import sns_manager
+    from .ec2_manager import ec2_manager
+    from .cost_explorer import cost_explorer
+    alert_manager = AlertManager(sns_manager, ec2_manager, cost_explorer)
+except ImportError:
+    alert_manager = None
+

@@ -30,19 +30,44 @@ export default function Dashboard() {
   const [cost, setCost] = useState(null)
   const [instances, setInstances] = useState([])
   const [refreshing, setRefreshing] = useState(false)
+  const [cloudProvider, setCloudProvider] = useState('aws') // 'aws' or 'azure'
 
   const loadDashboard = async () => {
     try {
       setRefreshing(true)
       setError(null) // Clear previous errors
-      const [m, c, inst] = await Promise.all([
-        ApiService.getDashboardMetrics(24),
-        ApiService.getCostSummary(30),
-        ApiService.getEC2Instances()
-      ])
-      setMetrics(m)
-      setCost(c)
-      setInstances(inst.instances || inst)
+      
+      if (cloudProvider === 'aws') {
+        const [m, c, inst] = await Promise.all([
+          ApiService.getDashboardMetrics(24),
+          ApiService.getCostSummary(30),
+          ApiService.getEC2Instances()
+        ])
+        setMetrics(m)
+        setCost(c)
+        setInstances(inst.instances || inst)
+      } else if (cloudProvider === 'azure') {
+        // Load Azure data
+        const [azureVms, azureCosts] = await Promise.all([
+          ApiService.getAzureVMs().catch(() => ({ vms: [] })),
+          ApiService.getAzureCostSummary(30).catch(() => ({ total_cost: 0, breakdown: [] }))
+        ])
+        
+        // Transform Azure data to match dashboard format
+        const azureMetrics = {
+          total_resources: azureVms.vms?.length || 0,
+          running_instances: azureVms.vms?.filter(vm => vm.status === 'PowerState/running').length || 0,
+          stopped_instances: azureVms.vms?.filter(vm => vm.status === 'PowerState/stopped').length || 0,
+          cpu_utilization: 65, // Mock data for demo
+          memory_utilization: 70,
+          network_in: 1250000,
+          network_out: 950000
+        }
+        
+        setMetrics(azureMetrics)
+        setCost(azureCosts)
+        setInstances(azureVms.vms || [])
+      }
     } catch (error) {
       console.error('Failed to load dashboard:', error)
       setError(error.message || 'Failed to connect to backend server')
@@ -53,10 +78,11 @@ export default function Dashboard() {
   }
 
   useEffect(() => {
+    setLoading(true)
     loadDashboard()
     const interval = setInterval(loadDashboard, 30000) // Auto-refresh every 30 seconds
     return () => clearInterval(interval)
-  }, [])
+  }, [cloudProvider]) // Reload when provider changes
 
   if (loading) {
     return (
@@ -105,20 +131,51 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Header with Refresh */}
+      {/* Header with Cloud Provider Toggle and Refresh */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">System Overview</h2>
+          <h2 className="text-2xl font-bold text-gray-900">
+            System Overview - {cloudProvider === 'aws' ? 'Amazon Web Services' : 'Microsoft Azure'}
+          </h2>
           <p className="text-gray-600 mt-1">Real-time infrastructure monitoring and insights</p>
         </div>
-        <button
-          onClick={loadDashboard}
-          disabled={refreshing}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
-        >
-          <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
-          Refresh
-        </button>
+        
+        <div className="flex items-center gap-6">
+          {/* Cloud Provider Toggle Switch */}
+          <div className="flex items-center space-x-4">
+            <span className={`text-sm font-medium ${cloudProvider === 'aws' ? 'text-orange-600' : 'text-gray-400'}`}>
+              AWS
+            </span>
+            
+            <button
+              onClick={() => setCloudProvider(cloudProvider === 'aws' ? 'azure' : 'aws')}
+              className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 ${
+                cloudProvider === 'azure' 
+                  ? 'bg-blue-600' 
+                  : 'bg-orange-500'
+              }`}
+            >
+              <span
+                className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
+                  cloudProvider === 'azure' ? 'translate-x-9' : 'translate-x-1'
+                }`}
+              />
+            </button>
+            
+            <span className={`text-sm font-medium ${cloudProvider === 'azure' ? 'text-blue-600' : 'text-gray-400'}`}>
+              Azure
+            </span>
+          </div>
+          
+          <button
+            onClick={loadDashboard}
+            disabled={refreshing}
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          >
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+        </div>
       </div>
 
       {/* Key Metrics Cards */}
@@ -234,44 +291,52 @@ export default function Dashboard() {
 
       {/* Instance Status Table */}
       <AnalyticsCard
-        title="Instance Overview"
+        title={cloudProvider === 'aws' ? 'EC2 Instances Overview' : 'Azure Virtual Machines Overview'}
         icon={Server}
-        description="Current status of your EC2 instances"
+        description={cloudProvider === 'aws' ? 'Current status of your EC2 instances' : 'Current status of your Azure VMs'}
       >
         <div className="overflow-x-auto">
           {instances.length === 0 ? (
             <div className="text-center py-12 text-gray-500">
               <Server className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-              <h3 className="text-lg font-medium mb-2">No Instances Found</h3>
-              <p>Start by launching your first EC2 instance</p>
+              <h3 className="text-lg font-medium mb-2">No {cloudProvider === 'aws' ? 'Instances' : 'Virtual Machines'} Found</h3>
+              <p>Start by launching your first {cloudProvider === 'aws' ? 'EC2 instance' : 'Azure VM'}</p>
             </div>
           ) : (
             <table className="min-w-full">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Instance</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Type</th>
+                  <th className="text-left py-3 px-4 font-medium text-gray-900">{cloudProvider === 'aws' ? 'Instance' : 'Virtual Machine'}</th>
+                  <th className="text-left py-3 px-4 font-medium text-gray-900">Type/Size</th>
                   <th className="text-left py-3 px-4 font-medium text-gray-900">Status</th>
-                  <th className="text-left py-3 px-4 font-medium text-gray-900">Zone</th>
+                  <th className="text-left py-3 px-4 font-medium text-gray-900">{cloudProvider === 'aws' ? 'Zone' : 'Location'}</th>
                   <th className="text-left py-3 px-4 font-medium text-gray-900">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {instances.slice(0, 8).map(instance => {
-                  const state = typeof instance.state === 'string' ? instance.state : instance.state?.value
+                  // Handle both AWS and Azure formats
+                  const id = cloudProvider === 'aws' ? instance.instance_id : instance.name || instance.id
+                  const name = cloudProvider === 'aws' ? (instance.tags?.Name || 'Unnamed') : instance.name
+                  const type = cloudProvider === 'aws' ? instance.instance_type : instance.vm_size
+                  const state = cloudProvider === 'aws' ? 
+                    (typeof instance.state === 'string' ? instance.state : instance.state?.value) :
+                    (instance.status?.replace('PowerState/', '') || instance.status)
+                  const zone = cloudProvider === 'aws' ? instance.availability_zone : instance.location
+                  
                   return (
-                    <tr key={instance.instance_id} className="border-b border-gray-100 hover:bg-gray-50">
+                    <tr key={id} className="border-b border-gray-100 hover:bg-gray-50">
                       <td className="py-3 px-4">
                         <div>
-                          <div className="font-medium text-gray-900">{instance.instance_id}</div>
-                          <div className="text-sm text-gray-500">{instance.tags?.Name || 'Unnamed'}</div>
+                          <div className="font-medium text-gray-900">{name || id}</div>
+                          <div className="text-sm text-gray-500">{cloudProvider === 'aws' ? id : (instance.resource_group || 'Default')}</div>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-600">{instance.instance_type}</td>
+                      <td className="py-3 px-4 text-sm text-gray-600">{type}</td>
                       <td className="py-3 px-4">
                         <StatusBadge status={state} />
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-600">{instance.availability_zone}</td>
+                      <td className="py-3 px-4 text-sm text-gray-600">{zone}</td>
                       <td className="py-3 px-4">
                         <button className="text-blue-600 hover:text-blue-800 text-sm font-medium">
                           View Details
@@ -349,13 +414,21 @@ function AnalyticsCard({ title, icon: Icon, description, children }) {
 
 function StatusBadge({ status }) {
   const statusConfig = {
+    // AWS statuses
     running: { icon: CheckCircle, text: 'Running', classes: 'bg-green-100 text-green-700' },
     stopped: { icon: XCircle, text: 'Stopped', classes: 'bg-red-100 text-red-700' },
     pending: { icon: Clock, text: 'Pending', classes: 'bg-yellow-100 text-yellow-700' },
-    terminating: { icon: AlertTriangle, text: 'Terminating', classes: 'bg-orange-100 text-orange-700' }
+    terminating: { icon: AlertTriangle, text: 'Terminating', classes: 'bg-orange-100 text-orange-700' },
+    
+    // Azure statuses (normalized from PowerState/)
+    starting: { icon: Clock, text: 'Starting', classes: 'bg-yellow-100 text-yellow-700' },
+    stopping: { icon: Clock, text: 'Stopping', classes: 'bg-yellow-100 text-yellow-700' },
+    deallocated: { icon: XCircle, text: 'Deallocated', classes: 'bg-gray-100 text-gray-700' },
+    deallocating: { icon: AlertTriangle, text: 'Deallocating', classes: 'bg-orange-100 text-orange-700' }
   }
 
-  const config = statusConfig[status] || statusConfig.stopped
+  const normalizedStatus = status?.toLowerCase()?.replace('powerstate/', '') || 'stopped'
+  const config = statusConfig[normalizedStatus] || statusConfig.stopped
   const Icon = config.icon
 
   return (

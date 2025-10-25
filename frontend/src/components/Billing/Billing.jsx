@@ -27,11 +27,24 @@ export default function Billing() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [timeRange, setTimeRange] = useState(30)
+  const [cloudProvider, setCloudProvider] = useState('aws') // 'aws' or 'azure'
 
   const loadBillingData = async () => {
     try {
       setRefreshing(true)
-      const data = await ApiService.getCostSummary(timeRange)
+      let data
+      
+      if (cloudProvider === 'aws') {
+        data = await ApiService.getCostSummary(timeRange)
+      } else if (cloudProvider === 'azure') {
+        data = await ApiService.getAzureCostSummary(timeRange).catch(() => ({
+          total_cost: 0,
+          breakdown: [],
+          period: timeRange,
+          currency: 'USD'
+        }))
+      }
+      
       setSummary(data)
     } catch (error) {
       console.error('Failed to load billing data:', error)
@@ -43,8 +56,9 @@ export default function Billing() {
   }
 
   useEffect(() => { 
+    setLoading(true)
     loadBillingData()
-  }, [timeRange])
+  }, [timeRange, cloudProvider]) // Reload when provider or timeRange changes
 
   if (loading) {
     return (
@@ -84,12 +98,37 @@ export default function Billing() {
               <div className="p-2 bg-green-50 rounded-lg">
                 <DollarSign className="w-6 h-6 text-green-600" />
               </div>
-              Cost Management
+              {cloudProvider === 'aws' ? 'AWS Cost Management' : 'Azure Cost Management'}
             </h2>
-            <p className="text-gray-600 mt-1">Monitor and analyze your cloud spending</p>
+            <p className="text-gray-600 mt-1">Monitor and analyze your {cloudProvider.toUpperCase()} spending</p>
           </div>
           
           <div className="flex flex-col sm:flex-row gap-3">
+            {/* Cloud Provider Toggle Switch */}
+            <div className="flex items-center space-x-3 bg-gray-50 px-4 py-2 rounded-lg">
+              <span className={`text-sm font-medium ${cloudProvider === 'aws' ? 'text-orange-600' : 'text-gray-400'}`}>
+                AWS
+              </span>
+              
+              <button
+                onClick={() => setCloudProvider(cloudProvider === 'aws' ? 'azure' : 'aws')}
+                className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 ${
+                  cloudProvider === 'azure' 
+                    ? 'bg-blue-600' 
+                    : 'bg-orange-500'
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                    cloudProvider === 'azure' ? 'translate-x-7' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+              
+              <span className={`text-sm font-medium ${cloudProvider === 'azure' ? 'text-blue-600' : 'text-gray-400'}`}>
+                Azure
+              </span>
+            </div>
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(Number(e.target.value))}

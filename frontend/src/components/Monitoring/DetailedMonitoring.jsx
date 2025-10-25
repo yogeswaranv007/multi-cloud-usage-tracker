@@ -32,10 +32,11 @@ const DetailedMonitoring = () => {
   const [refreshing, setRefreshing] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [filterState, setFilterState] = useState('all')
+  const [cloudProvider, setCloudProvider] = useState('aws') // 'aws' or 'azure'
 
   useEffect(() => {
     loadInstances()
-  }, [])
+  }, [cloudProvider]) // Reload when provider changes
 
   useEffect(() => {
     if (selectedInstance) {
@@ -46,11 +47,21 @@ const DetailedMonitoring = () => {
   const loadInstances = async () => {
     try {
       setLoading(true)
-      const data = await ApiService.getEC2Instances()
-      const instanceList = data.instances || data
+      let instanceList = []
+      
+      if (cloudProvider === 'aws') {
+        const data = await ApiService.getEC2Instances()
+        instanceList = data.instances || data
+      } else if (cloudProvider === 'azure') {
+        const data = await ApiService.getAzureVMs().catch(() => ({ vms: [] }))
+        instanceList = data.vms || []
+      }
+      
       setInstances(instanceList)
       if (instanceList.length > 0) {
         setSelectedInstance(instanceList[0])
+      } else {
+        setSelectedInstance(null)
       }
     } catch (error) {
       console.error('Failed to load instances:', error)
@@ -75,9 +86,17 @@ const DetailedMonitoring = () => {
   }
 
   const filteredInstances = instances.filter(instance => {
-    const matchesSearch = instance.instance_id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         (instance.tags?.Name && instance.tags.Name.toLowerCase().includes(searchTerm.toLowerCase()))
-    const state = typeof instance.state === 'string' ? instance.state : instance.state?.value
+    // Handle both AWS and Azure formats
+    const id = cloudProvider === 'aws' ? instance.instance_id : (instance.name || instance.id)
+    const name = cloudProvider === 'aws' ? instance.tags?.Name : instance.name
+    
+    const matchesSearch = id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         (name && name.toLowerCase().includes(searchTerm.toLowerCase()))
+                         
+    const state = cloudProvider === 'aws' ? 
+      (typeof instance.state === 'string' ? instance.state : instance.state?.value) :
+      (instance.status?.replace('PowerState/', '') || instance.status)
+      
     const matchesFilter = filterState === 'all' || state === filterState
     return matchesSearch && matchesFilter
   })
@@ -106,12 +125,37 @@ const DetailedMonitoring = () => {
               <div className="p-2 bg-blue-50 rounded-lg">
                 <Monitor className="w-6 h-6 text-blue-600" />
               </div>
-              Infrastructure Monitoring
+              {cloudProvider === 'aws' ? 'AWS EC2 Monitoring' : 'Azure VM Monitoring'}
             </h2>
             <p className="text-gray-600 mt-1">Real-time performance metrics and system health</p>
           </div>
           
           <div className="flex flex-col sm:flex-row gap-3">
+            {/* Cloud Provider Toggle Switch */}
+            <div className="flex items-center space-x-3 bg-gray-50 px-4 py-2 rounded-lg">
+              <span className={`text-sm font-medium ${cloudProvider === 'aws' ? 'text-orange-600' : 'text-gray-400'}`}>
+                AWS
+              </span>
+              
+              <button
+                onClick={() => setCloudProvider(cloudProvider === 'aws' ? 'azure' : 'aws')}
+                className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 ${
+                  cloudProvider === 'azure' 
+                    ? 'bg-blue-600' 
+                    : 'bg-orange-500'
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                    cloudProvider === 'azure' ? 'translate-x-7' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+              
+              <span className={`text-sm font-medium ${cloudProvider === 'azure' ? 'text-blue-600' : 'text-gray-400'}`}>
+                Azure
+              </span>
+            </div>
             {/* Time Range Selector */}
             <select
               value={timeRange}

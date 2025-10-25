@@ -8,14 +8,14 @@ import logging
 
 # Import routers and utils with support for direct script execution
 try:
-    from api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes, logs_routes, ai_insights_routes, enhanced_alert_routes, optimization_routes
+    from api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes, logs_routes, ai_insights_routes, enhanced_alert_routes, optimization_routes, azure_routes, azure_cost_routes, azure_monitor_routes, azure_notification_routes, multi_cloud_routes
     from utils.config import settings
     from utils.logger import setup_logging
     from utils.rate_limit import SimpleRateLimiter
 except ImportError:  # Allow running as: python backend/main.py
     import os, sys
     sys.path.append(os.path.dirname(os.path.dirname(__file__)))
-    from backend.api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes, logs_routes, ai_insights_routes, enhanced_alert_routes, optimization_routes
+    from backend.api import ec2_routes, cost_routes, monitoring_routes, alert_routes, ml_routes, chaos_routes, logs_routes, ai_insights_routes, enhanced_alert_routes, optimization_routes, azure_routes, azure_cost_routes, azure_monitor_routes, azure_notification_routes, multi_cloud_routes
     from backend.utils.config import settings
     from backend.utils.logger import setup_logging
     from backend.utils.rate_limit import SimpleRateLimiter
@@ -57,7 +57,12 @@ app.add_middleware(
 app.add_middleware(SimpleRateLimiter, window_seconds=10, max_requests=100)
 
 # Register routers
+app.include_router(multi_cloud_routes.router, tags=["Multi-Cloud Management"])
 app.include_router(ec2_routes.router, prefix="/api/v1/ec2", tags=["EC2 Management"])
+app.include_router(azure_routes.router, prefix="/api/v1/azure", tags=["Azure Management"])
+app.include_router(azure_cost_routes.router, tags=["Azure Cost Management"])
+app.include_router(azure_monitor_routes.router, tags=["Azure Monitor"])
+app.include_router(azure_notification_routes.router, tags=["Azure Notifications"])
 app.include_router(cost_routes.router, prefix="/api/v1/costs", tags=["Cost Management"])
 app.include_router(monitoring_routes.router, prefix="/api/v1/monitoring", tags=["Resource Monitoring"])
 app.include_router(alert_routes.router, prefix="/api/v1/alerts", tags=["Alerting System"])
@@ -71,15 +76,27 @@ app.include_router(optimization_routes.router, tags=["Intelligent Optimization"]
 @app.get("/")
 def root():
     return {
-        "message": "Cloud Monitor API is running 🚀",
+        "message": "Multi-Cloud Monitor API is running 🚀",
         "version": "1.0",
+        "cloud_providers": ["AWS", "Azure"],
         "features": [
-            "Real-time Resource Monitoring",
-            "Cost Tracking & Optimization",
+            "Multi-Cloud Resource Monitoring",
+            "Unified Cost Tracking & Optimization", 
             "AI/ML Anomaly Detection",
-            "Smart Alerting System",
-            "Chaos Monkey Testing"
-        ]
+            "Cross-Platform Alerting System",
+            "Azure & AWS Integration",
+            "Real-time Performance Metrics",
+            "Intelligent Resource Optimization",
+            "Chaos Engineering Testing"
+        ],
+        "endpoints": {
+            "multi_cloud": "/api/multi-cloud",
+            "aws": "/api/v1/ec2",
+            "azure_vms": "/api/v1/azure",
+            "azure_costs": "/api/azure/cost", 
+            "azure_monitor": "/api/azure/monitor",
+            "documentation": "/docs"
+        }
     }
 
 @app.get("/health")

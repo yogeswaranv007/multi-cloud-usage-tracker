@@ -228,3 +228,11 @@ AssertionError
 2025-10-13 18:36:12 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
 2025-10-13 18:36:27 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
 2025-10-13 18:36:42 - cloud_monitor.backend.api.optimization_routes - ERROR - Error getting real AWS data: AlertManager.__init__() missing 3 required positional arguments: 'sns_manager', 'ec2_manager', and 'cost_explorer'
+2025-10-14 11:55:20 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 11:56:21 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:05:09 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:17:04 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 12:40:48 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 13:01:25 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-14 13:49:02 - cloud_monitor.backend.azure.vm_manager - ERROR - Failed to list Azure VMs: Azure not configured
+2025-10-15 10:26:17 - cloud_monitor.ec2_manager - ERROR - Failed to list EC2 instances: Could not connect to the endpoint URL: "https://ec2.ap-south-1.amazonaws.com/"

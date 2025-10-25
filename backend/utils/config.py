@@ -11,6 +11,21 @@ class Settings(BaseSettings):
     aws_cost_center: Optional[str] = None
     aws_billing_account: Optional[str] = None
     
+    # Azure Configuration  
+    azure_subscription_id: str = ""
+    azure_tenant_id: str = ""
+    azure_client_id: str = ""
+    azure_client_secret: str = ""
+    azure_resource_group: str = ""
+    azure_location: str = "East US"  # Default Azure region
+    
+    # Azure Cost Management
+    azure_billing_account_id: Optional[str] = None
+    azure_enrollment_id: Optional[str] = None
+    
+    # Cloud Provider Selection
+    cloud_provider: str = "aws"  # aws, azure, multi
+    
     # Application Configuration
     debug: bool = False  # Disable debug mode to reduce logging
     log_level: str = "WARNING"  # Reduce log verbosity

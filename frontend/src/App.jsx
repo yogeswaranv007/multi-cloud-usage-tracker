@@ -24,9 +24,9 @@ import Dashboard from './components/Dashboard/Dashboard'
 import DetailedMonitoring from './components/Monitoring/DetailedMonitoring'
 import Alerts from './components/Alerts/Alerts'
 import Billing from './components/Billing/Billing'
-// components/AI/AIInsights.jsx
 import AIInsights from './components/AI/AIInsights'
 import ComprehensiveAIDashboard from './components/AI/ComprehensiveAIDashboard'
+import MultiCloudAI from './components/MultiCloudAI'
 import Logs from './components/Logs/Logs'
 import ChaosEngineering from './components/Chaos/ChaosEngineering'
 
@@ -60,8 +60,8 @@ function Sidebar({ open, toggle }) {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-white text-lg font-bold">Cloud Monitor</h1>
-              <p className="text-gray-400 text-xs">Enterprise Edition</p>
+              <h1 className="text-white text-lg font-bold">Multi-Cloud Monitor</h1>
+              <p className="text-gray-400 text-xs">AWS & Azure Edition</p>
             </div>
           </div>
           <button onClick={toggle} className="lg:hidden text-gray-400 hover:text-white transition-colors">
@@ -223,7 +223,7 @@ export default function App() {
             <Route path="/monitoring" element={<DetailedMonitoring />} />
             <Route path="/alerts" element={<Alerts />} />
             <Route path="/billing" element={<Billing />} />
-            <Route path="/ai-intelligence" element={<ComprehensiveAIDashboard />} />
+            <Route path="/ai-intelligence" element={<MultiCloudAI />} />
             <Route path="/chaos" element={<ChaosEngineering />} />
             <Route path="/logs" element={<Logs />} />
           </Routes>
